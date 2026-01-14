@@ -1,0 +1,16 @@
+enable
+configure terminal
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface g0/1
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+exit
+router ospf 1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 192.168.2.0 0.0.0.255 area 0
+exit
+show ip route
+ping 192.168.2.2
